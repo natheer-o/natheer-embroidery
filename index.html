@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NATHEER">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>NATHEER | حاسبة التطريز</title>
+<style>
+:root{color-scheme:dark;--bg:#10110f;--panel:#1b1c18;--gold:#d6b66d;--gold2:#f0d99e;--text:#f5f1e8;--muted:#aaa493;--line:#39382f;--soft:#292519;--danger:#ffb4a8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse at top,#29251a 0%,#10110f 52%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;padding:env(safe-area-inset-top) 14px calc(26px + env(safe-area-inset-bottom));min-height:100vh}
+main{max-width:540px;margin:auto}header{text-align:center;padding:25px 10px 18px}.brand{font-size:31px;letter-spacing:4px;font-weight:850;color:var(--gold2);margin:0}.subbrand{font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:6px}.arbrand{font-size:13px;color:var(--gold);margin-top:6px}.tag{display:inline-block;border:1px solid #665633;color:var(--gold2);padding:7px 13px;border-radius:30px;font-size:11px;margin-top:13px}
+.card{background:linear-gradient(145deg,#20211d,#181916);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 10px 28px #0004}
+h2{font-size:15px;color:var(--gold2);margin:0 0 14px;display:flex;align-items:center;gap:9px}.num{width:25px;height:25px;display:inline-grid;place-items:center;border-radius:8px;background:#3b3322;color:var(--gold2);font-size:12px}
+.field{margin:12px 0}.lbl,.group-title{display:block;font-size:13px;font-weight:650;margin-bottom:8px;color:#e7e1d3}
+input[type=number]{width:100%;height:50px;border:1px solid #514a38;border-radius:12px;background:#11120f;color:#fff;font-size:18px;padding:0 13px;outline:none;direction:ltr;text-align:right}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #d6b66d22}.hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.choices{display:grid;gap:8px}.choice{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #3a3a32;border-radius:12px;background:#151612;min-height:46px;font-size:13px;color:#e9e4d9}.choice:has(input:checked){border-color:#a88b50;background:#292519}.choice input{accent-color:var(--gold);width:18px;height:18px;margin:0}
+.result{background:linear-gradient(145deg,#282316,#1b1b16);border:1px solid #77633b;border-radius:16px;padding:17px;text-align:center;margin-top:14px}.muted{color:var(--muted);font-size:12px}.price{font-size:42px;font-weight:850;color:var(--gold2);margin:6px 0}.total{font-size:18px;font-weight:750;margin-top:9px}.note{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5}
+button{width:100%;min-height:51px;border:0;border-radius:13px;font-size:15px;font-weight:800;margin-top:10px;padding:12px;cursor:pointer;touch-action:manipulation}.primary{background:linear-gradient(135deg,#f0d99e,#b9954e);color:#17150f}.secondary{background:#272820;border:1px solid #625333;color:var(--gold2)}.copy{background:transparent;border:1px solid #49473d;color:#e9e2d3}button:disabled{opacity:.4}.status{text-align:center;font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.error{color:var(--danger)}.hidden{display:none!important}.footer{text-align:center;color:#8d897d;font-size:10px;line-height:1.7;padding:14px 8px}
+</style>
+</head>
+<body>
+<main>
+<header><h1 class="brand">NATHEER</h1><div class="subbrand">EMBROIDERY STUDIO</div><div class="arbrand">مخيطة النظير</div><div class="tag">حاسبة تسعير التطريز · المفرق</div></header>
+<section class="card">
+<h2><span class="num">١</span> بيانات التطريز</h2>
+<div class="field"><label class="lbl" for="minutes">وقت تشغيل الماكينة (بالدقائق)</label><input id="minutes" type="number" min="0" step="1" inputmode="numeric" placeholder="مثلاً 27"><div class="hint">أدخل الوقت الفعلي بالدقائق، بأي عدد صحيح.</div></div>
+<div class="field"><label class="lbl" for="stitches">عدد الغرزات</label><input id="stitches" type="number" min="0" step="1" inputmode="numeric" placeholder="مثلاً 17000"><div class="hint">للتسجيل والمقارنة فقط؛ لا يدخل في المعادلة مرة ثانية.</div></div>
+<div class="field"><label class="lbl" for="colors">عدد الألوان</label><input id="colors" type="number" min="1" step="1" inputmode="numeric" placeholder="مثلاً 4"></div>
+</section>
+<section class="card">
+<h2><span class="num">٢</span> صعوبة التطريز</h2><div class="group-title">مستوى الصعوبة</div>
+<div class="choices">
+<label class="choice"><input type="radio" name="difficulty" value="0" checked> سهل</label>
+<label class="choice"><input type="radio" name="difficulty" value="5"> عادي</label>
+<label class="choice"><input type="radio" name="difficulty" value="10"> صعب</label>
+<label class="choice"><input type="radio" name="difficulty" value="20"> معقد جداً</label>
+</div>
+<div class="field"><div class="group-title">مكان التطريز والتركيب</div><div class="choices">
+<label class="choice"><input type="radio" name="access" value="0" checked> سهل أو عادي</label>
+<label class="choice"><input type="radio" name="access" value="5"> صعب ويحتاج تركيب خاص</label>
+</div></div>
+</section>
+<section class="card">
+<h2><span class="num">٣</span> تجهيز التصميم</h2><div class="choices">
+<label class="choice"><input type="radio" name="design" value="ready" checked> ملف جاهز عندي</label>
+<label class="choice"><input type="radio" name="design" value="new"> تصميم جديد يحتاج تجهيز Wilcom</label>
+</div>
+<div id="feeWrap" class="field hidden"><div class="group-title">أجرة تجهيز التصميم (مرة واحدة للطلب)</div><div class="choices">
+<label class="choice"><input type="radio" name="fee" value="20" checked> بسيط — 20 ₪</label>
+<label class="choice"><input type="radio" name="fee" value="35"> متوسط — 35 ₪</label>
+<label class="choice"><input type="radio" name="fee" value="50"> معقد — 50 ₪</label>
+</div></div>
+</section>
+<section class="card">
+<h2><span class="num">٤</span> عدد القطع والنتيجة</h2>
+<div class="field"><label class="lbl" for="quantity">عدد القطع</label><input id="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="مثلاً 1"></div>
+<div class="result" aria-live="polite"><div class="muted">سعر التطريز للقطعة الواحدة</div><div class="price" id="unitPrice">—</div><div class="muted">الملابس على الزبون</div><div class="total" id="grandTotal">أدخل البيانات ثم اضغط احسب السعر</div><div class="note" id="designNote"></div></div>
+<div class="status" id="status">جاهزة لاستقبال طلب جديد.</div>
+<button class="primary" id="calculate" type="button">احسب السعر</button>
+<button class="secondary" id="reset" type="button">تصفير جميع المعطيات</button>
+<button class="copy" id="copy" type="button" disabled>نسخ عرض السعر</button>
+</section>
+<div class="footer">NATHEER EMBROIDERY STUDIO<br>الحد الأدنى 25 شيكل · الملابس على الزبون</div>
+</main>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id), pick=n=>document.querySelector('input[name="'+n+'"]:checked');
+let quote="";
+function invalidate(){quote="";$("copy").disabled=true;}
+function status(t,e=false){$("status").textContent=t;$("status").classList.toggle("error",e);}
+function feeVisibility(){$("feeWrap").classList.toggle("hidden",pick("design").value!=="new");}
+function calculate(){
+ const mt=$("minutes").value.trim(),ct=$("colors").value.trim(),qt=$("quantity").value.trim(),st=$("stitches").value.trim();
+ if(mt===""||ct===""||qt===""){status("أدخل وقت الماكينة وعدد الألوان وعدد القطع.",true);return;}
+ const m=Number(mt),c=Number(ct),q=Number(qt),s=st===""?0:Number(st);
+ if(!Number.isInteger(m)||m<0||!Number.isInteger(c)||c<1||!Number.isInteger(q)||q<1||!Number.isInteger(s)||s<0){status("تأكد من إدخال أرقام صحيحة وغير سالبة.",true);return;}
+ const diff=Number(pick("difficulty").value),access=Number(pick("access").value),fresh=pick("design").value==="new",fee=fresh?Number(pick("fee").value):0;
+ const raw=18+m*.75+Math.max(0,c-3)*2+diff+access,unit=Math.max(25,Math.ceil(raw/5)*5),total=unit*q+fee;
+ $("unitPrice").textContent=unit.toLocaleString("en-US")+" ₪";$("grandTotal").textContent="إجمالي الطلب: "+total.toLocaleString("en-US")+" ₪";
+ $("designNote").textContent=fresh?"أجرة تجهيز التصميم ("+fee+" ₪) محسوبة مرة واحدة للطلب.":"";
+ quote=["مخيطة النظير - عرض سعر","وقت الماكينة: "+m+" دقيقة","عدد الغرزات: "+s,"الألوان: "+c,"عدد القطع: "+q,"سعر القطعة: "+unit+" شيكل",fresh?"تجهيز التصميم مرة واحدة: "+fee+" شيكل":"","الإجمالي: "+total+" شيكل","الملابس على الزبون"].filter(Boolean).join("\n");
+ $("copy").disabled=false;status("تم حساب السعر بنجاح.");
+}
+function resetAll(){
+ ["minutes","stitches","colors","quantity"].forEach(id=>$(id).value="");
+ document.querySelector('input[name="difficulty"][value="0"]').checked=true;document.querySelector('input[name="access"][value="0"]').checked=true;document.querySelector('input[name="design"][value="ready"]').checked=true;document.querySelector('input[name="fee"][value="20"]').checked=true;
+ $("unitPrice").textContent="—";$("grandTotal").textContent="أدخل البيانات ثم اضغط احسب السعر";$("designNote").textContent="";feeVisibility();invalidate();status("تم تصفير جميع المعطيات.");
+}
+async function copyQuote(){
+ if(!quote)return;
+ try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(quote);else{const t=document.createElement("textarea");t.value=quote;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.focus();t.select();const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("copy");}
+ $("copy").textContent="تم نسخ عرض السعر";setTimeout(()=>$("copy").textContent="نسخ عرض السعر",1600);
+ }catch(e){status("تعذر النسخ من المتصفح؛ يمكنك أخذ لقطة شاشة.",true);}
+}
+$("calculate").addEventListener("click",calculate);$("reset").addEventListener("click",resetAll);$("copy").addEventListener("click",copyQuote);
+document.querySelectorAll("input").forEach(el=>{el.addEventListener("input",()=>{invalidate();status("تم تعديل البيانات؛ اضغط احسب السعر.");});el.addEventListener("change",()=>{feeVisibility();invalidate();status("تم تعديل البيانات؛ اضغط احسب السعر.");});});
+feeVisibility();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+})();
+</script>
+</body></html>
